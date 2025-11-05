@@ -4,6 +4,8 @@
   
   Complete Schema and Data Insertion Script
   Generated for educational purposes - MySQL Data Analysis Course
+  
+  Note: Each row represents a unique review
 */
 
 /* Create the database */
@@ -17,6 +19,7 @@ DROP TABLE IF EXISTS dataset2;
 
 /* Create the dataset2 table */
 CREATE TABLE dataset2 (
+  review_id INT AUTO_INCREMENT,
   clothing_id INT NOT NULL,
   age TINYINT UNSIGNED NULL,
   title VARCHAR(500) NULL,
@@ -27,7 +30,8 @@ CREATE TABLE dataset2 (
   division_name VARCHAR(50) NULL,
   department_name VARCHAR(50) NULL,
   class_name VARCHAR(50) NULL,
-  PRIMARY KEY (clothing_id),
+  PRIMARY KEY (review_id),
+  INDEX idx_clothing_id (clothing_id),
   INDEX idx_department (department_name),
   INDEX idx_rating (rating)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
