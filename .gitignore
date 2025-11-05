@@ -21,6 +21,9 @@ venv/
 env/
 .env/
 
+# Environment files (sensitive data)
+.env
+
 # IDE
 .vscode/
 .idea/
@@ -39,3 +42,6 @@ logs/
 # Temporary files
 *.tmp
 *.temp
+
+# Notion tutorial output directory
+output/
