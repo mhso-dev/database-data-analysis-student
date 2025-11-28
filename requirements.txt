@@ -23,3 +23,15 @@ mypy==1.15.0
 
 # Code formatting (optional, for development)
 black==24.10.0
+
+# Streamlit web application framework (SPEC-STLIT-002)
+streamlit>=1.36.0
+
+# Plotly interactive visualization (SPEC-STLIT-002)
+plotly>=5.22.0
+
+# Pandas for data analysis (SPEC-STLIT-002)
+pandas>=2.2.0
+
+# PyMySQL as alternative MySQL driver (SPEC-STLIT-002)
+pymysql>=1.1.0
