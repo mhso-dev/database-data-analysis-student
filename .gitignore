@@ -45,3 +45,127 @@ logs/
 
 # Notion tutorial output directory
 output/
+.uv_cache/
+.moai-backups/
+*.sln
+# Virtual Environments
+*_secret=*
+# Package Distribution
+.vercel/
+!.moai/specs/
+# Test Coverage
+.moai/scripts/phase*.sh
+!.moai/memory/**
+.moai/scripts/sync-*.py
+.moai/scripts/__pycache__/
+*.sublime-project
+# Tracked in git: config/, memory/, scripts/, specs/
+*.pyd
+.DocumentRevisions-V100
+*.db
+# Claude Code Skills Secrets
+*.sqlite3
+# Build Artifacts
+*-backup/
+[Dd]esktop.ini
+!.moai/memory/
+.cursor/
+# .moai/docs/  # 예외: 문서는 추적 (주석 처리)
+# .moai/reports/  # 예외: 보고서는 추적 (주석 처리)
+# Version: 0.28.0
+.moai/learning/
+# uv.lock is intentionally included for reproducible builds
+.gitlab-ci.yml.bak
+*.sw?
+.claude/local/
+.moai/scripts/phase*.py
+# Add to .gitignore if needed per project
+*.pem
+*secret*
+.VolumeIcon.icns
+.ruff_cache/
+.moai/*
+.firebase/
+.claude/settings.local.json
+!.moai/config/
+.Spotlight-V100
+.github/workflows/*.yml.bak
+.mypy_cache/
+.moai/analytics/
+*.njsproj
+.TemporaryItems
+*.dbm
+.claude/skills/*/*/*secret*
+*.sublime-workspace
+out/
+!.moai/config/**
+# Environment Variables & Secrets
+!.moai/specs/**
+.moai/cache/
+*.sqlite
+.env.*
+coverage.json
+*.suo
+.next/
+# Purpose: Essential patterns for user projects
+.moai/work/
+*.backup/
+# CI/CD
+# .moai local-only directories (user projects only)
+.#*
+.LSOverride
+*_backup_*/
+.moai/logs/
+*.jks
+# Logs & Temporary Files
+*_token=*
+# IDE & Editors
+# Claude Code Local Configuration
+# MoAI Directory Management
+ehthumbs.db
+*.p12
+# .moai local development scripts (not distributed)
+.AppleDouble
+# MoAI-ADK Package Distribution .gitignore
+htmlcov/
+.moai/scripts/*sync*.sh
+*.pfx
+.aws/credentials
+!.moai/scripts/
+# Linux
+.moai/error_logs/
+!.moai/scripts/**
+# ============================================
+# Node.js (for docs/Nextra)
+!.env.example
+.fseventsd
+*.key
+.claude/skills/*/*/*token*
+.netlify/
+.claude/settings.local.*.json
+# Windows
+.aws/config
+.moai/temp/
+# uv.lock
+# Python Cache & Database
+.directory
+# ---------------------------------------------
+.uv-cache/
+# OS Files
+.claude/skills/*/.env*
+.moai/archive/
+.moai/scripts/sync-*.sh
+.claude/skills/*/*/*key*
+.moai/backups/
+.Trashes
+*.backup
+# .moai/indexes/  # 예외: 인덱스는 추적 (주석 처리)
+*.rdb
+.moai/archived-skills/
+*key*
+.claude/.env.local*
+# User-generated content: logs/, cache/, reports/, etc.
+.claude/skills/*/secrets/
+.coverage
+# Mac
+*.bak

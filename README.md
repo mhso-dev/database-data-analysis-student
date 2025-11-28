@@ -84,6 +84,13 @@ database-data-analysis/
   - 복합 쿼리 작성
   - SQL 결과를 Plotly로 대시보드화
 
+### 웹 대시보드 개발 (Streamlit)
+- **SPEC-STLIT-002**: Streamlit 기반 인구 분석 대시보드
+  - MySQL 데이터베이스 연동
+  - Streamlit 대시보드 구성
+  - Plotly 인터랙티브 시각화
+  - 카테고리별 분석 (연령대, 성별, 지역, 세대 비율)
+
 ## 📊 완료된 프로젝트
 
 ### SPEC-PANDAS-002: pandas 기반 인구 데이터 분석
@@ -107,6 +114,28 @@ database-data-analysis/
 - 고령인구(60세 이상) 비율 Top 10 지역
 - **통합 대시보드**: Plotly make_subplots을 활용한 인터랙티브 대시보드
 - **핵심 기술**: SQL CTE, 윈도우 함수, Plotly 대시보드
+
+### SPEC-STLIT-002: Streamlit 기반 인구 분석 대시보드
+**파일**: `app/streamlit/population_dashboard.py`
+- Streamlit 프레임워크를 이용한 웹 대시보드
+- **4가지 분석 카테고리**:
+  1. **연령대별 분석**: 연령대별 인구 분포 및 비율 (막대 그래프, 파이 차트)
+  2. **성별 분석**: 남성/여성 인구 비교 및 비율 (막대 그래프, 파이 차트)
+  3. **지역별 분석**: 선택한 연령대별 지역 Top N 인구 (인터랙티브 슬라이더)
+  4. **세대 비율 분석**: 청년층(10-30대) vs 노년층(60세 이상) 비율 비교
+- **기술 스택**:
+  - Streamlit: 웹 대시보드 프레임워크
+  - MySQL: 데이터베이스 연동
+  - Plotly: 인터랙티브 시각화
+  - Pandas: 데이터 처리 및 분석
+- **실행 방법**:
+  ```bash
+  docker exec -it practice_python bash
+  streamlit run app/streamlit/population_dashboard.py
+  # 브라우저: http://localhost:8501
+  ```
+- **초보자 친화적**: 모든 코드에 한글 주석 포함, 실행 방법 명시
+- **성능 최적화**: @st.cache_data를 이용한 데이터 캐싱
 
 ## 🚀 시작하기
 
