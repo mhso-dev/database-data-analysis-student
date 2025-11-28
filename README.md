@@ -14,18 +14,99 @@ MySQL과 Python(Jupyter Lab)을 Docker Compose로 구성한 데이터 분석 실
 ## 📁 디렉토리 구조
 
 ```
-docker-practice/
-├── docker-compose.yml       # Docker Compose 설정 파일
+database-data-analysis/
+├── docker-compose.yml              # Docker Compose 설정 파일
 ├── python/
-│   ├── Dockerfile           # Python 이미지 설정
-│   └── requirements.txt     # Python 패키지 목록
-├── notebooks/               # Jupyter 노트북 저장 (로컬 동기화)
-├── data/                    # 데이터 파일 저장 (로컬 동기화)
-├── streamlit_apps/          # Streamlit 앱 저장 (로컬 동기화)
-├── reset.ps1                # Windows 파워쉘 초기화 스크립트
-├── reset.bat                # Windows 배치 파일
-└── reset.sh                 # Linux/Mac 초기화 스크립트
+│   ├── Dockerfile                  # Python 이미지 설정
+│   └── requirements.txt            # Python 패키지 목록
+├── mysql/
+│   ├── init.sql                    # MySQL 초기 스키마
+│   └── 02_product_review/          # 상품평 데이터 분석
+│       └── product_review.sql
+├── notebooks/
+│   ├── 01_파이썬 변수.ipynb
+│   ├── 02_문자열.ipynb
+│   ├── 03_컬렉션 데이터 타입.ipynb
+│   ├── 04_연산자.ipynb
+│   ├── 05_제어문.ipynb
+│   ├── 06_function.ipynb
+│   ├── 07_Class.ipynb
+│   ├── pandas/
+│   │   ├── population_analysis.ipynb      # pandas 기반 인구 데이터 분석
+│   │   ├── 01_[Pandas]_Series와_DataFrame.ipynb
+│   │   └── 02_[Pandas]_데이터_불러오기.ipynb
+│   └── sql/
+│       ├── population_analysis.sql             # SQL 인구 데이터 분석 쿼리
+│       └── population_analysis_dashboard.ipynb # SQL 기반 대시보드 분석
+├── .moai/
+│   └── specs/                      # SPEC 문서 저장소
+│       ├── SPEC-PANDAS-001/
+│       ├── SPEC-PANDAS-002/
+│       ├── SPEC-SQL-001/
+│       └── SPEC-SQL-002/
+├── data/                           # 데이터 파일 저장 (로컬 동기화)
+├── streamlit_apps/                 # Streamlit 앱 저장 (로컬 동기화)
+├── reset.ps1                       # Windows 파워쉘 초기화 스크립트
+├── reset.bat                       # Windows 배치 파일
+└── reset.sh                        # Linux/Mac 초기화 스크립트
 ```
+
+## 🎓 학습 목표
+
+이 실습 환경은 다음과 같은 데이터 분석 기술을 학습하도록 설계되었습니다:
+
+### 기초 Python
+- **변수와 데이터 타입**: Python의 기본 타입 (int, str, list, dict 등)
+- **문자열 처리**: 문자열 생성, 수정, 포매팅
+- **컬렉션 자료구조**: List, Tuple, Set, Dictionary 활용법
+- **제어문**: if/elif/else, for, while 루프
+- **함수**: 함수 정의, 매개변수, 반환값
+
+### 중급 Python
+- **OOP 개념**: 클래스, 인스턴스, 메서드, 상속
+- **모듈과 패키지**: 코드 재사용성 향상
+
+### 데이터 분석 (Pandas)
+- **SPEC-PANDAS-002**: pandas를 이용한 인구 데이터 분석
+  - DataFrame 생성 및 조작
+  - 데이터 필터링, 정렬, 그룹화
+  - 기본 통계 분석
+  - matplotlib/seaborn 시각화
+
+### 데이터베이스 (SQL)
+- **SPEC-SQL-001**: MySQL 인구 데이터 기초 분석
+  - SELECT, WHERE, GROUP BY 쿼리
+  - JOIN을 이용한 다중 테이블 쿼리
+  - 윈도우 함수 (RANK, PARTITION BY)
+
+- **SPEC-SQL-002**: SQL 기반 인구 데이터 대시보드
+  - CTE (Common Table Expression) 활용
+  - 복합 쿼리 작성
+  - SQL 결과를 Plotly로 대시보드화
+
+## 📊 완료된 프로젝트
+
+### SPEC-PANDAS-002: pandas 기반 인구 데이터 분석
+**파일**: `notebooks/pandas/population_analysis.ipynb`
+- 연령대별 인구 분석 (막대 그래프, 파이 차트)
+- 성별 인구 비율 분석 (Plotly 인터랙티브 차트)
+- 지역별 연령대 최다 인구 분석
+- 청년층(10-39세) vs 노년층(60세 이상) 비율 분석
+- 시/도별 세대 구성 분석
+- **핵심 기술**: pandas DataFrame 조작, matplotlib/seaborn 시각화
+
+### SPEC-SQL-002: SQL 기반 인구 데이터 대시보드
+**파일**: `notebooks/sql/population_analysis_dashboard.ipynb`
+- SQL 쿼리를 이용한 직접 분석
+- 연령대별 인구 분포 분석
+- 성별 인구 분석 (Plotly)
+- **인구 피라미드**: 연령대별 남성/여성 비교
+- 지역별 연령대별 최다 인구 조회
+- 청년층/노년층 비율 분석
+- 젊은층(20-30대) 비율 Top 10 지역
+- 고령인구(60세 이상) 비율 Top 10 지역
+- **통합 대시보드**: Plotly make_subplots을 활용한 인터랙티브 대시보드
+- **핵심 기술**: SQL CTE, 윈도우 함수, Plotly 대시보드
 
 ## 🚀 시작하기
 
