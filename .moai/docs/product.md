@@ -113,6 +113,50 @@
 3. **교육 최적화 데이터**: classicmodels 샘플 DB가 사전 로드되어 강사가 별도 데이터 준비 불필요
 4. **하이브리드 학습 경로**: 로컬 환경에서 시작하여 BigQuery로 클라우드 전환 가능
 
+## 완료된 대규모 리팩토링
+
+### SPEC-REFACTOR-001: 데이터베이스 연결 표준화 (2025-11-28 완료)
+
+**목표**: 모든 데이터 분석 코드에서 SQLAlchemy 기반의 표준화된 데이터베이스 연결 패턴 적용
+
+**핵심 개선사항**:
+
+1. **재사용 가능한 모듈 구조** (`src/sql_analysis/`)
+   - `db_connection.py`: SQLAlchemy 엔진 생성 및 연결 관리
+   - `queries.py`: SQL 쿼리 함수 라이브러리 (인구 분석 쿼리 포함)
+   - `visualization.py`: Plotly 기반 시각화 모듈
+
+2. **학생 친화적 API**
+   ```python
+   from sql_analysis.db_connection import create_db_engine
+   from sql_analysis.queries import get_population_by_age
+
+   engine = create_db_engine()
+   df = get_population_by_age(engine)
+   ```
+
+3. **노트북 개선**
+   - 모든 노트북이 일관된 DB 연결 방식 사용
+   - 코드 중복 제거로 노트북 크기 단축 (3,803 → 1,900 줄 이상 감소)
+   - 따라 하기 좋은 표준 패턴 제공
+
+4. **포괄적 테스트 추가**
+   - 단위 테스트: DB 연결, SQL 쿼리, 시각화 검증
+   - 통합 테스트: 전체 워크플로우 검증
+   - 85% 이상 테스트 커버리지 달성
+
+**교육적 가치**:
+- ✅ 실무 표준 패턴 (SQLAlchemy ORM)을 학생들이 학습
+- ✅ SQL 인젝션 방어 (parameterized queries)
+- ✅ Python TDD (Red-Green-Refactor) 실습 사례 제공
+- ✅ 모듈 설계 및 코드 재사용성 학습
+
+**코드 품질 향상**:
+- PyMySQL 직접 사용 → SQLAlchemy 표준화
+- 중복 코드 제거 → 유지보수성 향상
+- 환경 변수 기반 설정 → 배포 유연성 증가
+- 타입 힌트 추가 → IDE 지원 및 오류 검출 개선
+
 ## 성공 지표
 
 ### 단기 목표 (3개월)

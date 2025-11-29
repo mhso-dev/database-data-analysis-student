@@ -283,30 +283,72 @@ connection.close()
 
 **설치 버전**: 최신 안정화 버전 (1.1+)
 
-#### SQLAlchemy 2.x
+#### SQLAlchemy 2.x (SPEC-REFACTOR-001에서 표준화)
 **역할**: SQL 툴킷 및 ORM (Object-Relational Mapping)
 
 **선택 이유**:
 - pandas와 완벽 통합 (`pd.read_sql()`, `df.to_sql()`)
 - SQL 인젝션 방어 (parameterized queries)
 - 데이터베이스 독립적 (MySQL, PostgreSQL, SQLite 동일 코드)
+- 모든 Jupyter 노트북에서 표준화된 DB 접속 방식 제공
 
-**사용 패턴**:
+**SPEC-REFACTOR-001 표준화 패턴**:
+
+1. **DB 연결 모듈화** (`src/sql_analysis/db_connection.py`):
 ```python
-from sqlalchemy import create_engine
-import pandas as pd
+from sql_analysis.db_connection import create_db_engine, test_connection
 
-engine = create_engine('mysql+pymysql://user:1111@mysql:3306/analysis_db')
+# 환경 변수 기반 연결
+engine = create_db_engine()
 
-# 데이터 읽기
-df = pd.read_sql("SELECT * FROM table", engine)
+# 연결 테스트
+if test_connection(engine):
+    print("✅ Database connection successful")
 
-# 데이터 쓰기
-df.to_sql('new_table', engine, if_exists='replace', index=False)
+# 테이블 정보 조회
+table_info = get_table_info(engine, 'population')
 ```
+
+2. **데이터 읽기 및 분석**:
+```python
+import pandas as pd
+from sql_analysis.db_connection import create_db_engine
+
+engine = create_db_engine()
+
+# SQL 쿼리 실행
+df = pd.read_sql(
+    """
+    SELECT age_group, SUM(population) as total_pop
+    FROM population
+    GROUP BY age_group
+    """,
+    engine
+)
+
+# 결과 분석
+print(df.head())
+df.to_csv('analysis_result.csv', index=False)
+```
+
+3. **쿼리 모듈화** (`src/sql_analysis/queries.py`):
+- 재사용 가능한 SQL 쿼리를 함수로 인캡슐레이션
+- 연령대별 인구 분석, 성별 비교, 지역별 통계 등 표준화된 쿼리 제공
+- 노트북에서 간단하게 호출 가능
+
+4. **시각화 모듈화** (`src/sql_analysis/visualization.py`):
+- Plotly 기반 인터랙티브 차트 생성
+- 막대 그래프, 파이 차트, 인구 피라미드 등 표준화된 시각화
+- 한글 폰트 자동 설정
 
 **설치 버전**: 최신 안정화 버전 (2.0+)
 - SQLAlchemy 2.0: 성능 개선, 타입 힌트 지원
+
+**SPEC-REFACTOR-001 개선사항**:
+- ✅ PyMySQL 직접 사용 → SQLAlchemy 표준화로 안정성 향상
+- ✅ 중복 코드 제거 (노트북 간 DB 연결 코드 일관성)
+- ✅ 재사용 가능한 모듈 구조로 유지보수 용이
+- ✅ 테스트 커버리지 향상 (단위 테스트 추가)
 
 #### cryptography 41.x
 **역할**: 보안 연결을 위한 암호화 라이브러리
