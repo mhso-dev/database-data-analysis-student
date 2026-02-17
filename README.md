@@ -104,6 +104,7 @@ database-data-analysis/
 
 ### SPEC-SQL-002: SQL 기반 인구 데이터 대시보드
 **파일**: `notebooks/sql/population_analysis_dashboard.ipynb`
+- **SPEC-NOTEBOOK-001 적용**: 모듈 의존성 완전 제거, 자기 완결적 노트북
 - SQL 쿼리를 이용한 직접 분석
 - 연령대별 인구 분포 분석
 - 성별 인구 분석 (Plotly)
@@ -114,6 +115,7 @@ database-data-analysis/
 - 고령인구(60세 이상) 비율 Top 10 지역
 - **통합 대시보드**: Plotly make_subplots을 활용한 인터랙티브 대시보드
 - **핵심 기술**: SQL CTE, 윈도우 함수, Plotly 대시보드
+- **개선사항**: 환경변수 기반 데이터베이스 연결, Phase별 명확한 구조, 교육 친화적 주석
 
 ### SPEC-STLIT-002: Streamlit 기반 인구 분석 대시보드
 **파일**: `app/streamlit/population_dashboard.py`
@@ -404,3 +406,55 @@ LIMIT 10
 df = client.query(query).to_dataframe()
 print(df)
 ```
+
+## 📝 노트북 현대화 및 개선
+
+### SPEC-NOTEBOOK-001: Jupyter Notebook 모듈 의존성 제거
+
+**완료 일자**: 2025-11-29
+**상태**: ✅ 완료 (모든 테스트 케이스 통과, 검증율 100%)
+
+이 SPEC을 통해 SQL 기반 인구 분석 노트북을 자기 완결적으로 개선했습니다:
+
+#### 주요 개선사항
+
+1. **모듈 의존성 제거**
+   - `src.sql_analysis.*` 모듈 import 완전 제거
+   - 모든 함수를 노트북 내부에서 정의
+   - 외부 파일 참조 없이 단독 실행 가능
+
+2. **함수 인라인화**
+   - `create_db_engine()`: 데이터베이스 연결 함수
+   - `test_connection()`: 연결 테스트 함수
+   - 모든 SQL 쿼리: Phase별 직접 작성
+   - 시각화 함수: 노트북 내 정의
+
+3. **교육 친화성 개선**
+   - Phase별 명확한 구조 (Phase 1-12)
+   - 모든 코드에 한글 주석 포함
+   - SQL 쿼리 결과를 바로 확인 가능
+   - 코드 흐름을 한눈에 파악 가능
+
+4. **보안 강화**
+   - 환경변수 기반 데이터베이스 연결
+   - 하드코딩된 접속 정보 제거
+   - 동적 설정 지원
+
+#### 검증 결과
+
+| 항목 | 결과 |
+|------|------|
+| 데이터베이스 연결 | ✅ 성공 |
+| 연령대 분석 | ✅ 기존 결과와 동일 |
+| 성별 분석 | ✅ 기존 결과와 동일 |
+| 인구 피라미드 | ✅ 기존 결과와 동일 |
+| 지역별 분석 | ✅ 기존 결과와 동일 |
+| 세대 비율 분석 | ✅ 기존 결과와 동일 |
+| 시각화 대시보드 | ✅ 정상 생성 |
+| 노트북 단독 실행 | ✅ 성공 |
+
+#### 관련 문서
+
+- **SPEC**: `.moai/specs/SPEC-NOTEBOOK-001/spec.md`
+- **노트북**: `notebooks/sql/population_analysis_dashboard.ipynb`
+- **동기화 보고서**: `.moai/reports/sync-report-SPEC-NOTEBOOK-001.md`

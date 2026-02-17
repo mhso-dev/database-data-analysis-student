@@ -55,6 +55,14 @@ database-data-analysis/
 │   ├── specs/                      # SPEC 문서 (TDD 개발 시)
 │   └── reports/                    # 동기화 리포트
 │
+├── src/                            # 프로덕션 코드 패키지 (SPEC-REFACTOR-001)
+│   ├── sql_analysis/               # SQL 분석 모듈 (SPEC-SQL-002)
+│   │   ├── __init__.py             # 패키지 초기화
+│   │   ├── db_connection.py        # SQLAlchemy 데이터베이스 연결 (DB-001)
+│   │   ├── queries.py              # SQL 쿼리 인캡슐레이션 (SQL-002)
+│   │   └── visualization.py        # Plotly 시각화 모듈 (VIS-001)
+│   └── notion_tutorial/            # Notion 튜토리얼 패키지
+│
 ├── docker-compose.yml              # Docker Compose 설정 (핵심)
 │
 ├── python/                         # Python 컨테이너 설정
@@ -65,13 +73,26 @@ database-data-analysis/
 │
 ├── mysql/                          # MySQL 초기화 스크립트
 │   ├── init.sql                    # 기본 DB 생성 스크립트
-│   └── 01_car/                     # classicmodels 샘플 데이터
-│       ├── schema_with_data.sql    # 테이블 스키마 + 데이터 삽입
-│       └── car.sql                 # 예제 쿼리 모음
+│   ├── 01_car/                     # classicmodels 샘플 데이터
+│   │   ├── schema_with_data.sql    # 테이블 스키마 + 데이터 삽입
+│   │   └── car.sql                 # 예제 쿼리 모음
+│   └── 02_population/              # 인구 데이터 (SPEC-SQL-002)
+│       └── population.sql          # 인구 데이터 스키마 및 초기화
 │
 ├── notebooks/                      # Jupyter 노트북 (학생 작업 공간)
-│   ├── init_notebook.ipynb         # 환경 테스트 노트북
-│   └── .ipynb_checkpoints/         # Jupyter 자동 체크포인트
+│   ├── init_notebook.ipynb         # 환경 테스트 노트북 (리팩토링 됨)
+│   ├── pandas/                     # pandas 실습 노트북
+│   │   └── population_analysis.ipynb       # pandas 기반 인구 분석 (리팩토링 됨)
+│   └── sql/                        # SQL 실습 노트북
+│       └── population_analysis_dashboard.ipynb  # SQL 기반 대시보드 (리팩토링 됨)
+│
+├── tests/                          # TDD 테스트 스위트 (SPEC-REFACTOR-001)
+│   ├── unit/                       # 단위 테스트
+│   │   ├── test_db_connection.py   # DB 연결 테스트
+│   │   ├── test_sql_queries.py     # SQL 쿼리 테스트
+│   │   └── test_visualization.py   # 시각화 테스트
+│   ├── test_refactor_integration.py     # 통합 테스트 (리팩토링 검증)
+│   └── conftest.py                 # pytest 설정
 │
 ├── data/                           # 데이터 파일 저장소
 │   └── 01_car/                     # classicmodels CSV 데이터
@@ -85,7 +106,7 @@ database-data-analysis/
 │       └── products.csv
 │
 ├── streamlit_apps/                 # Streamlit 대시보드 (학생 프로젝트)
-│   └── .ipynb_checkpoints/         # (예제 앱 추가 예정)
+│   └── population_dashboard.py     # 인구 분석 대시보드 (SPEC-STLIT-002)
 │
 ├── reset.ps1                       # Windows 환경 초기화 스크립트
 ├── reset.bat                       # Windows 배치 파일
