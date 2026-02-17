@@ -92,11 +92,11 @@ def execute_sql_query(
         >>> df = execute_sql_query(cte_query, params=('020', 10))
     """
     db_config = {
-        'host': os.getenv('DB_HOST', 'localhost'),
-        'port': int(os.getenv('DB_PORT', 3306)),
-        'user': os.getenv('DB_USER', 'root'),
-        'password': os.getenv('DB_PASSWORD', 'password'),
-        'database': os.getenv('DB_NAME', 'analyze_db')
+        'host': 'localhost',
+        'port': 3306,
+        'user': "user",
+        'password': "1111",
+        'database': "analyze_db"
     }
 
     try:
@@ -529,8 +529,6 @@ def analyze_generation_ratio() -> pd.DataFrame:
     노년층: 060, 070, 080, 090, 100 (60세 이상)
 
     SQL CASE 기반 집계로 비율을 계산합니다.
-
-    SQL 쿼리 패턴: notebooks/sql/population_analysis.sql 청년층/노년층 비율 쿼리
 
     Returns:
         pd.DataFrame: 시/도별 청년층/노년층 비율 정보
